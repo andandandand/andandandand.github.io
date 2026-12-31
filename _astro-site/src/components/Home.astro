@@ -1,0 +1,102 @@
+---
+import { identity } from '../data/portfolio';
+import Composition from './Composition.astro';
+import Projects from './Projects.astro';
+import Reading from './Reading.astro';
+import Icon from './Icon.astro';
+import ProfileLinks from './ProfileLinks.astro';
+import '../styles/site.css';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="canonical" href={Astro.site} />
+    <link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Digital Spacetime" />
+    <meta
+      name="description"
+      content="Antonio Rueda-Toicen’s computer vision research, courses, workshops in Berlin and technical writing."
+    />
+    <title>{identity.name} — {identity.site}</title>
+    <link rel="icon" type="image/svg+xml" href="/mark.svg" />
+    <link rel="preload" href="/assets/archivo.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">
+      Skip to content
+    </a>
+    <div class="page">
+      <header class="mast">
+        <a href="#top" class="brand">
+          <img width="30" height="30" src="/mark.svg" alt="" />
+          {identity.site}
+        </a>
+        <nav aria-label="Main">
+          <a href="#projects">Projects</a>
+          <a href="#writing">Writing</a>
+          <a href="#about">About</a>
+        </nav>
+      </header>
+      <main id="main">
+        <div class="opening">
+          <div class="intro">
+            <h1>
+              Antonio
+              <br />
+              Rueda-Toicen
+            </h1>
+            <div class="bio">
+              <img
+                class="portrait"
+                src="/assets/antonio.jpg"
+                width="215"
+                height="256"
+                alt={identity.name}
+              />
+              <p>
+                I research and teach computer vision in Berlin. I work in developer relations at NVIDIA
+                and study vision-language models at HPI.
+              </p>
+            </div>
+            <ProfileLinks />
+          </div>
+          <Composition />
+        </div>
+        <Projects />
+        <Reading />
+        <section id="about">
+          <h2>About</h2>
+          <div>
+            <p>
+              I’m a PhD candidate at the Hasso Plattner Institute. I study what visual clues models use
+              to recognize individual animals and how they connect objects to the scenes around them.
+            </p>
+            <p>
+              At NVIDIA I work with developers across Europe, the Middle East and Africa. In Berlin, I
+              organize free computer vision workshops.
+            </p>
+            <ProfileLinks />
+          </div>
+        </section>
+      </main>
+      <footer>
+        <div>
+          <span>© {identity.name}</span>
+          <a class="top" href="#top">
+            Back to top <Icon name="up" />
+          </a>
+        </div>
+        <p class="credit">
+          Jaguar photograph by{' '}
+          <a href="https://commons.wikimedia.org/wiki/File:Jaguar_in_Pantanal_Brazil_1.jpg">
+            Bart van Dorp
+          </a>
+          , <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>. Cropped and shown in
+          grayscale.
+        </p>
+      </footer>
+    </div>
+  </body>
+</html>

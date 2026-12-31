@@ -9,9 +9,7 @@ github_username:  andandandand
 linkedin: https://www.linkedin.com/in/antonioruedatoicen
 
 # Build settings
-gems: [jekyll-paginate]
 markdown: kramdown
 highlighter: pygments
-paginate: 5
 excerpt_separator: <!--more-->
-exclude: ["less","node_modules","Gruntfile.js","package.json","README.md"]
+exclude: ["_astro-site","less","node_modules","Gruntfile.js","package.json","README.md"]

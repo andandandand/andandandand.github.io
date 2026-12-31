@@ -1,0 +1,60 @@
+export const identity = {
+  name: 'Antonio Rueda-Toicen',
+  site: 'Digital Spacetime',
+  github: 'https://github.com/andandandand',
+  linkedin: 'https://www.linkedin.com/in/antonioruedatoicen/',
+  scholar: 'https://scholar.google.com/citations?user=dHPJfnoAAAAJ',
+};
+
+export const projects = [
+  {
+    id: 'jaguar',
+    title: 'Jaguar Re-Identification',
+    detail:
+      'Can a model tell two jaguars apart by their spots, or does it recognize the riverbank? I hosted a Kaggle competition using photographs from Brazil’s Pantanal.',
+    source: 'Kaggle',
+    type: 'Competition',
+    url: 'https://jaguaridentification.github.io/',
+    action: 'Visit project website',
+    other: 'Read the paper',
+    related: 'https://arxiv.org/abs/2604.09690',
+    color: 'red',
+  },
+  {
+    id: 'course',
+    title: 'Practical Computer Vision',
+    detail:
+      'I created this hands-on PyTorch course for openHPI. Start with a convolutional network, then try object detection, segmentation and vision-language models in Python.',
+    source: 'openHPI',
+    type: 'MOOC',
+    url: 'https://open.hpi.de/learn/computervision2025?locale=en',
+    action: 'Open course',
+    other: 'Get the notebooks',
+    related: 'https://github.com/andandandand/practical-computer-vision',
+    color: 'blue',
+  },
+  {
+    id: 'berlin',
+    title: 'Berlin Computer Vision Group',
+    detail:
+      'I organize free workshops for people who want to work through computer vision problems in Python. Bring a laptop and join us, whatever your level of experience.',
+    source: 'Meetup',
+    type: 'Community',
+    url: 'https://www.meetup.com/berlin-computer-vision-group/',
+    action: 'Find a workshop',
+    color: 'yellow',
+  },
+  {
+    id: 'clip',
+    title: 'Hyper3-CLIP',
+    detail:
+      'A wheel is part of a bicycle, and a bicycle can be part of a street scene. We trained a vision-language model to capture these relationships between parts and wholes.',
+    source: 'GitHub',
+    type: 'Research',
+    url: 'https://github.com/Hyper3Labs/hyper3-clip',
+    action: 'Explore the code',
+    other: 'Read the paper',
+    related: 'https://arxiv.org/abs/2608.29313',
+    color: 'ink',
+  },
+];

@@ -1,0 +1,77 @@
+---
+import { projects } from '../data/portfolio';
+import Icon from './Icon.astro';
+import External from './External.astro';
+---
+
+<section id="projects" aria-labelledby="selected">
+  <h2 id="selected">Selected projects</h2>
+  {projects.map((project) => (
+    <details
+      class:list={['project', project.color]}
+      name="work"
+      id={project.id}
+      open={project.id === 'jaguar'}
+    >
+      <summary>
+        <span class="marker" aria-hidden="true"></span>
+        <h3>{project.title}</h3>
+        <span class="category">
+          {project.source} <span aria-hidden="true">/</span> {project.type}
+        </span>
+        <Icon name="plus" />
+      </summary>
+      <div class:list={['detail', { illustrated: project.id === 'jaguar' }]}>
+        {project.id === 'jaguar' && (
+          <figure>
+            <img
+              src="/assets/pantanal.webp"
+              width="1772"
+              height="1183"
+              alt="A jaguar looking toward the camera on a riverbank in the Pantanal"
+            />
+          </figure>
+        )}
+        <div class="description">
+          <p>{project.detail}</p>
+          <div class="actions">
+            <External href={project.url}>{project.action}</External>
+            {project.related && <External href={project.related}>{project.other}</External>}
+          </div>
+        </div>
+      </div>
+    </details>
+  ))}
+</section>
+
+<script>
+  function reveal(hash: string) {
+    const details = document.getElementById(hash.slice(1));
+    if (!(details instanceof HTMLDetailsElement)) return;
+    details.open = true;
+    details.querySelector('summary')?.focus({ preventScroll: true });
+    details.scrollIntoView({ block: 'start' });
+  }
+
+  // Open the target before scrolling, since the preceding details may close.
+  for (const plane of document.querySelectorAll<HTMLAnchorElement>('.plane')) {
+    plane.addEventListener('click', (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+      event.preventDefault();
+      if (location.hash !== plane.hash) history.pushState(null, '', plane.hash);
+      reveal(plane.hash);
+    });
+  }
+  window.addEventListener('hashchange', () => reveal(location.hash));
+  if (location.hash) reveal(location.hash);
+
+  for (const summary of document.querySelectorAll<HTMLElement>('.project summary')) {
+    summary.addEventListener('click', () => {
+      requestAnimationFrame(() => {
+        if (summary.getBoundingClientRect().top < 0) {
+          summary.scrollIntoView({ block: 'start' });
+        }
+      });
+    });
+  }
+</script>

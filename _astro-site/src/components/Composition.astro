@@ -1,0 +1,58 @@
+---
+import { projects } from '../data/portfolio';
+import Icon from './Icon.astro';
+const [berlin, jaguar, course] = ['berlin', 'jaguar', 'course'].map((id) =>
+  projects.find((project) => project.id === id)!,
+);
+---
+
+<div class="painting" aria-label="Interactive project composition" role="group">
+  <div class="upper">
+    <div class="column">
+      <a class:list={['plane', berlin.color]} href={'#' + berlin.id} aria-label={'Show ' + berlin.title}>
+        <span>
+          Berlin group <Icon name="down" />
+        </span>
+      </a>
+      <div></div>
+    </div>
+    <a class:list={['plane', jaguar.color]} href={'#' + jaguar.id} aria-label={'Show ' + jaguar.title}>
+      <span>
+        Jaguar Re-ID <Icon name="down" />
+      </span>
+    </a>
+  </div>
+  <div class="lower">
+    <a class:list={['plane', course.color]} href={'#' + course.id} aria-label={'Show ' + course.title}>
+      <span>
+        Course <Icon name="down" />
+      </span>
+    </a>
+    <div></div>
+    <button id="shuffle" type="button" aria-label="Shuffle the composition">
+      <Icon name="shuffle" />
+      <span>Shuffle</span>
+    </button>
+  </div>
+  <span class="hidden-text" role="status" id="status"></span>
+</div>
+<script>
+  const panel = document.querySelector<HTMLElement>('.painting')!;
+  const randomInt = (min: number, max: number) => Math.floor(Math.random() * (max - min + 1)) + min;
+  let variant = 1;
+  panel.querySelector('#shuffle')!.addEventListener('click', () => {
+    const wide = variant % 2 === 1;
+    const x = wide ? randomInt(44, 58) : randomInt(23, 33);
+    const sizes = {
+      x,
+      y: randomInt(58, 76),
+      z: wide ? randomInt(38, 52) : randomInt(54, 72),
+      u: wide ? randomInt(34, 52) : x,
+      v: randomInt(26, 33),
+    };
+    for (const [key, val] of Object.entries(sizes)) {
+      panel.style.setProperty('--' + key, val + '%');
+    }
+    panel.querySelector('#status')!.textContent = 'Composition ' + ++variant;
+  });
+</script>

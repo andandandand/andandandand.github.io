@@ -1,0 +1,38 @@
+---
+import { getCollection } from 'astro:content';
+import Icon from './Icon.astro';
+const entries = (await getCollection('writing')).sort(
+  (a, b) => b.data.published.getTime() - a.data.published.getTime(),
+);
+const dateFormat = new Intl.DateTimeFormat('en-GB', {
+  day: '2-digit',
+  month: 'short',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+const sections = [
+  { id: 'writing', title: 'Technical blog', kind: 'blog' },
+  { id: 'papers', title: 'Papers', kind: 'paper' },
+];
+---
+
+{sections.map(({ id, title, kind }) => (
+  <section class="reading" id={id} aria-labelledby={id + '-heading'}>
+    <h2 id={id + '-heading'}>{title}</h2>
+    <div>
+      {entries
+        .filter(({ data }) => data.kind === kind)
+        .map(({ data }) => (
+          <a class="entry" href={data.link}>
+            <time datetime={data.published.toISOString().slice(0, 10)}>
+              {dateFormat.format(data.published)}
+            </time>
+            <span class="entry-title">{data.title}</span>
+            <span class="source">{data.source}</span>
+            <Icon />
+          </a>
+        ))}
+      {kind === 'blog' && <a class="archive-link" href="/archive/">Browse the blog archive</a>}
+    </div>
+  </section>
+))}

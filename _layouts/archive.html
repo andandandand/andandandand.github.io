@@ -1,0 +1,22 @@
+---
+layout: page
+---
+
+{% for post in site.posts offset:page.offset %}
+<div class="post-preview">
+    <a href="{{ post.url | prepend: site.baseurl }}">
+        <h2 class="post-title">{{ post.title | escape }}</h2>
+        {% if post.subtitle %}
+        <h3 class="post-subtitle">{{ post.subtitle | escape }}</h3>
+        {% endif %}
+    </a>
+    <p class="post-meta">{{ post.date | date: "%B %-d, %Y" }}</p>
+</div>
+<hr>
+{% endfor %}
+
+{% if page.offset > 0 %}
+<ul class="pager">
+    <li class="previous"><a href="{{ site.baseurl }}/archive/">&larr; All posts</a></li>
+</ul>
+{% endif %}
