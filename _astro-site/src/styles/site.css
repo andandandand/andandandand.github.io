@@ -74,7 +74,7 @@ summary:focus-visible {
   outline: 3px solid var(--blue);
   outline-offset: 5px;
 }
-a:not(.entry, .brand, .plane):hover {
+a:not(.entry, .plane):hover {
   text-decoration: underline;
 }
 ul {
@@ -133,7 +133,6 @@ svg {
 [hidden] {
   display: none !important;
 }
-.brand,
 .mast,
 nav,
 .social,
@@ -141,16 +140,8 @@ nav,
   display: flex;
   align-items: center;
 }
-.brand {
-  min-width: 44px;
-  min-height: 44px;
-}
-.brand img {
-  height: 30px;
-  width: auto;
-}
 .mast {
-  justify-content: space-between;
+  justify-content: flex-end;
 }
 nav {
   gap: clamp(20px, 3.2vw, 56px);
@@ -551,9 +542,6 @@ footer {
   }
 }
 @media (max-width: 510px) {
-  .brand img {
-    height: 29px;
-  }
   nav {
     font-size: 16px;
     gap: 22px;

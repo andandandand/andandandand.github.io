@@ -116,8 +116,8 @@ async function checkHomepage(page, width, required, projects) {
   });
   assert.deepEqual(info.broken, [], 'Broken images');
   assert.deepEqual(info.missing, [], 'Broken fragment links');
-  assert.equal((await page.locator('.brand').innerText()).trim(), '');
-  assert.equal(await page.locator('.brand img').count(), 1);
+  assert.equal(await page.locator('header img, header a[href="#top"]').count(), 0);
+  assert.deepEqual(await page.locator('header nav a').allInnerTexts(), ['Projects', 'Writing', 'About']);
   assert.deepEqual(await page.locator('#about p').allInnerTexts(), [
     'I am an AI Researcher (PhD Candidate at Hasso Plattner Institute). I work in representation learning and its applications.',
     'At NVIDIA, I am Senior Developer Relations Manager focusing on Data Science and Agentic AI in EMEA.',
