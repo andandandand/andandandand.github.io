@@ -147,9 +147,14 @@ async function checkHomepage(page, width, required, projects) {
   assert.equal(await page.locator('.plane[data-color="red"]').getAttribute('href'), '#course');
   assert.equal(await page.locator('.plane[data-color="blue"]').getAttribute('href'), '#berlin');
   assert.equal(await page.locator('.plane[data-color="yellow"]').getAttribute('href'), '#jaguar');
-  assert.equal(
-    await page.locator('footer .credit').innerText(),
+  const credit = page.locator('footer .credit');
+  assert.deepEqual((await credit.innerText()).split('\n'), [
     'Jaguar photograph by Bart van Dorp, CC BY 2.0.',
+    'Procedural variant of Piet Mondrian’s Composition with Red, Blue and Yellow.',
+  ]);
+  assert.equal(
+    await credit.getByRole('link', { name: 'Composition with Red, Blue and Yellow' }).getAttribute('href'),
+    'https://en.wikipedia.org/wiki/Composition_with_Red,_Blue_and_Yellow',
   );
   assert.equal(info.smooth, false, 'Smooth scrolling with reduced motion');
   for (const href of required) assert.ok(info.hrefs.includes(href), 'Missing link ' + href);
