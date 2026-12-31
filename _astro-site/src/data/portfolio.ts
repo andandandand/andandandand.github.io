@@ -40,6 +40,7 @@ export const projects = [
     action: 'Open course',
     other: 'Computer Vision Bootcamp repository',
     related: 'https://github.com/andandandand/practical-computer-vision',
+    playlist: 'https://youtube.com/playlist?list=PLf-F6yXx9sp9YgRLzuegQWxA71XD13tVH&si=BrlNOMEYuaNnuYIZ',
     color: 'red',
   },
   {

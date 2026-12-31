@@ -39,6 +39,7 @@ import External from './External.astro';
           <div class="actions">
             <External href={project.url}>{project.action}</External>
             {project.related && <External href={project.related}>{project.other}</External>}
+            {project.playlist && <External href={project.playlist}>YouTube Playlist</External>}
           </div>
         </div>
       </div>

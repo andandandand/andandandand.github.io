@@ -206,6 +206,12 @@ async function checkHomepage(page, width, required, projects) {
   assert.ok(await bootcamp.isVisible());
   assert.ok(await first.locator('.actions').evaluate((el) => el.scrollWidth <= el.clientWidth));
   assert.equal((await bootcamp.textContent()).trim(), 'Computer Vision Bootcamp repository');
+  const playlist = first.getByRole('link', { name: 'YouTube Playlist', exact: true });
+  assert.ok(await playlist.isVisible(), 'The MOOC should link to the YouTube playlist');
+  assert.equal(
+    await playlist.getAttribute('href'),
+    'https://youtube.com/playlist?list=PLf-F6yXx9sp9YgRLzuegQWxA71XD13tVH&si=BrlNOMEYuaNnuYIZ',
+  );
   await checkLayout(page);
   const linked = await page
     .locator('a.plane')
