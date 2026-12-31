@@ -8,8 +8,13 @@ comments: true
 
 I will be giving a presentation: "From reproducible data science to business solutions" for the Women and Diversity in Economics Group at the University of San Francisco, 21/04/2021.
 
-![alt text](img/AntonioRueda-21April.eng.jpg "UCSF ad")
+![alt text](/img/AntonioRueda-21April.eng.jpg "UCSF ad")
 
 The slides are available here: 
 
-<iframe src="//www.slideshare.net/slideshow/embed_code/key/d0SFiNSs3QUsPt" width="595" height="485" frameborder="0" marginwidth="0" marginheight="0" scrolling="no" style="border:1px solid #CCC; border-width:1px; margin-bottom:5px; max-width: 100%;" allowfullscreen> </iframe> <div style="margin-bottom:5px"><a href="//www.slideshare.net/AntonioRuedaToicen/reproducible-data-science-and-business-solutions" title="Reproducible data science and business solutions" target="_blank">
+<iframe class="slides" src="https://www.slideshare.net/slideshow/embed_code/key/d0SFiNSs3QUsPt"
+        title="From reproducible data science to business solutions" width="595" height="485"
+        sandbox="allow-scripts allow-same-origin allow-presentation" referrerpolicy="no-referrer"
+        loading="lazy" allowfullscreen></iframe>
+
+[View the slides on SlideShare](https://www.slideshare.net/AntonioRuedaToicen/reproducible-data-science-and-business-solutions)

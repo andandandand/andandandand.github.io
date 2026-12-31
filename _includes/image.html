@@ -1,4 +1,4 @@
 <div class="image">
-	<img src="{{ include.url }}" alt="{{ include.description }}"/>
-	<div class="text-center">{{ include.description }}</div>
+	<img src="{{ include.url | escape }}" alt="{{ include.description | escape }}"/>
+	<div class="text-center">{{ include.description | escape }}</div>
 </div>

@@ -22,6 +22,10 @@ Run `npm run check` to validate the Astro components. With the built preview run
 
 For the blog, run `bundle exec jekyll serve` from the Pages repository root. From the Astro directory, run `node tests/blog.cjs` to check the menu, post navigation, and removal of the legacy libraries. Pass the server URL as an argument if it uses a different port.
 
+After building the combined site with `bundle exec jekyll build`, run `node tests/publish.cjs` from the Astro directory. It reviews the generated HTML policies, external scripts and styles, embedded frames and unexpected public files. Pass a build directory if you used a custom destination. The two CV files are the only PDFs currently intended for publication.
+
+The blog serves fonts locally from the Pages repository’s `fonts/` directory, with their Open Font Licenses. The Latin variable fonts come from `@fontsource-variable/lora` and `@fontsource-variable/open-sans` 6.0.2. The social icons use the WOFF2 font from `font-awesome` 4.3.0. These are static assets. To update them, verify the upstream packages, replace the fonts and licenses, then rebuild the theme with `npx grunt` from the repository root.
+
 ## Publishing
 
 The [Pages repository](https://github.com/andandandand/andandandand.github.io) stores this source in `_astro-site/`. From that directory in a checkout, run `npm ci`, `npm run check` and `npm run build`. Review the preview and run the browser checks. Copy the build to the repository root with `cp -R dist/. ../`. Review both source and output changes before committing to `master`. A push to that branch publishes the site.

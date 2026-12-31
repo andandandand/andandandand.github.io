@@ -3,71 +3,30 @@ layout: default
 ---
 
 <!-- Page Header -->
-<header class="intro-header" style="background-image: url('{{ site.baseurl }}/{% if page.header-img %}{{ page.header-img }}{% else %}{{ site.header-img }}{% endif %}')">
+<header class="intro-header">
+    {% include header-image.html %}
     <div class="blog-column">
         <div class="site-heading">
-            <h1{% if site.title-fontcolor %} style="color:{{ site.title-fontcolor }}"{% endif %}>{% if page.title %}{{ page.title }}{% else %}{{ site.title }}{% endif %}</h1>
+            <h1>{{ page.title | default: site.title | escape }}</h1>
             {% if page.description %}
-            <hr style="opacity:1;" class="small">
-            <span class="subheading{% if page.title == 'About' %} bio{% endif %}">{{ page.description }}</span>
+            <hr class="small">
+            <span class="subheading{% if page.title == 'About' %} bio{% endif %}">{{ page.description | escape }}</span>
             <ul class="social">
-                <li>
-                    <a href="{{ "/feed.xml" | prepend: site.baseurl }}">
-                        <span class="fa-stack fa-lg">
-                            <i class="fa fa-circle fa-stack-2x fa-inverse"></i>
-                            <i class="fa fa-rss fa-stack-1x"></i>
-                        </span>
-                    </a>
-                </li>
+                <li><a class="rss" aria-label="RSS feed" href="{{ '/feed.xml' | relative_url }}"></a></li>
                 {% if site.twitter_username %}
-                <li>
-                    <a href="https://twitter.com/{{ site.twitter_username }}">
-                        <span class="fa-stack fa-lg">
-                            <i class="fa fa-circle fa-stack-2x fa-inverse"></i>
-                            <i class="fa fa-twitter fa-stack-1x"></i>
-                        </span>
-                    </a>
-                </li>
+                <li><a class="twitter" aria-label="Twitter" href="https://twitter.com/{{ site.twitter_username | escape }}"></a></li>
                 {% endif %}
                 {% if site.facebook_username %}
-                <li>
-                    <a href="https://www.facebook.com/{{ site.facebook_username }}">
-                        <span class="fa-stack fa-lg">
-                            <i class="fa fa-circle fa-stack-2x fa-inverse"></i>
-                            <i class="fa fa-facebook fa-stack-1x"></i>
-                        </span>
-                    </a>
-                </li>
+                <li><a class="facebook" aria-label="Facebook" href="https://www.facebook.com/{{ site.facebook_username | escape }}"></a></li>
                 {% endif %}
                 {% if site.github_username %}
-                <li>
-                    <a href="https://github.com/{{ site.github_username }}">
-                        <span class="fa-stack fa-lg">
-                            <i class="fa fa-circle fa-stack-2x fa-inverse"></i>
-                            <i class="fa fa-github fa-stack-1x"></i>
-                        </span>
-                    </a>
-                </li>
+                <li><a class="github" aria-label="GitHub" href="https://github.com/{{ site.github_username | escape }}"></a></li>
                 {% endif %}
                 {% if site.linkedin %}
-                <li>
-                    <a href="{{ site.linkedin }}">
-                        <span class="fa-stack fa-lg">
-                            <i class="fa fa-circle fa-stack-2x fa-inverse"></i>
-                            <i class="fa fa-linkedin fa-stack-1x"></i>
-                        </span>
-                    </a>
-                </li>
+                <li><a class="linkedin" aria-label="LinkedIn" href="{{ site.linkedin | escape }}"></a></li>
                 {% endif %}
                 {% if site.google_plus %}
-                <li>
-                    <a href="{{ site.google_plus }}">
-                        <span class="fa-stack fa-lg">
-                            <i class="fa fa-circle fa-stack-2x fa-inverse"></i>
-                            <i class="fa fa-google-plus fa-stack-1x"></i>
-                        </span>
-                    </a>
-                </li>
+                <li><a class="google-plus" aria-label="Google Plus" href="{{ site.google_plus | escape }}"></a></li>
                 {% endif %}
             </ul>
             {% endif %}

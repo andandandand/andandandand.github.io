@@ -214,6 +214,12 @@ async function main() {
     page.setDefaultTimeout(4500);
     const errors = [];
     page.on('pageerror', (error) => errors.push(error.message));
+    await page.exposeFunction('reportPolicyError', (rule) => errors.push(rule));
+    await page.addInitScript(() => {
+      document.addEventListener('securitypolicyviolation', (event) => {
+        window.reportPolicyError(event.effectiveDirective);
+      });
+    });
     await page.route('**/*', (route) =>
       new URL(route.request().url()).origin === base.origin ? route.continue() : route.abort(),
     );

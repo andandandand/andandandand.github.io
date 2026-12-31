@@ -2,14 +2,15 @@
 layout: default
 ---
 
-<header class="intro-header" style="background-image: url('{{ site.baseurl }}/{% if page.header-img %}{{ page.header-img }}{% else %}{{ site.header-img }}{% endif %}')">
+<header class="intro-header">
+    {% include header-image.html %}
     <div class="blog-column wide">
         <div class="post-heading text-center">
-            <h1>{{ page.title }}</h1>
+            <h1>{{ page.title | escape }}</h1>
             {% if page.subtitle %}
-            <h2 class="subheading">{{ page.subtitle }}</h2>
+            <h2 class="subheading">{{ page.subtitle | escape }}</h2>
             {% endif %}
-            <span class="meta">Posted by {% if page.author %}{{ page.author }}{% else %}{{ site.title }}{% endif %} on {{ page.date | date: "%B %-d, %Y" }}</span>
+            <span class="meta">Posted by {{ page.author | default: site.title | escape }} on {{ page.date | date: "%B %-d, %Y" }}</span>
         </div>
     </div>
 </header>
@@ -17,7 +18,6 @@ layout: default
 <article>
     <div class="blog-column">
         {{ content }}
-        {% include disqus.html %}
 
         <hr>
 

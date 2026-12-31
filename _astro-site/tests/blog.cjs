@@ -13,6 +13,12 @@ async function checkBlog(browser) {
   const errors = [];
   const retired = [];
   page.on('pageerror', (error) => errors.push(error.message));
+  await page.exposeFunction('reportPolicyError', (rule) => errors.push(rule));
+  await page.addInitScript(() => {
+    document.addEventListener('securitypolicyviolation', (event) => {
+      window.reportPolicyError(event.effectiveDirective);
+    });
+  });
   await page.route('**/*', (route) => {
     const url = new URL(route.request().url());
     if (/\/(jquery|bootstrap)([.-][^/]*)?\.(js|css)$/i.test(url.pathname)) retired.push(url.href);
@@ -70,6 +76,8 @@ async function checkBlog(browser) {
   await previous.click();
   await page.waitForURL(new URL(destination, origin).href);
   await page.locator('article').waitFor();
+  await page.locator('article math').waitFor();
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   // The navigation should still work when the theme script can't load.
   await page.route('**/js/clean-blog*.js*', (route) => route.abort());
   await page.goto(origin + '/page2/');
