@@ -121,6 +121,7 @@ async function checkHomepage(page, width, required, projects) {
   assert.deepEqual(await page.locator('#about p').allInnerTexts(), [
     'I am an AI Researcher (PhD Candidate at Hasso Plattner Institute). I work in representation learning and its applications.',
     'At NVIDIA, I am Senior Developer Relations Manager focusing on Data Science and Agentic AI in EMEA.',
+    'All opinions here are my own.',
   ]);
   assert.equal(await page.locator('#writing .archive-link').getAttribute('href'), '/archive/');
   assert.equal(
@@ -130,12 +131,22 @@ async function checkHomepage(page, width, required, projects) {
   assert.equal(await page.locator('link[type="application/rss+xml"]').getAttribute('href'), '/feed.xml');
   assert.equal(await page.locator('meta[name="robots"][content*="noindex"]').count(), 0);
   assert.deepEqual(info.expanded, ['course'], 'The first project should start open');
-  const first = page.locator('#projects details').first();
-  assert.equal(await first.getAttribute('id'), 'course');
-  assert.equal(await first.getAttribute('data-color'), 'red');
+  const rows = page.locator('#projects details');
+  assert.deepEqual(
+    await rows.evaluateAll((items) => items.map((item) => [item.id, item.dataset.color])),
+    [
+      ['course', 'red'],
+      ['berlin', 'blue'],
+      ['jaguar', 'yellow'],
+      ['clip', 'ink'],
+    ],
+  );
+  const first = rows.first();
   assert.equal(await first.locator('h3').innerText(), 'Practical Computer Vision MOOC');
   assert.equal((await first.locator('.category').textContent()).trim(), 'openHPI / Online Course');
   assert.equal(await page.locator('.plane[data-color="red"]').getAttribute('href'), '#course');
+  assert.equal(await page.locator('.plane[data-color="blue"]').getAttribute('href'), '#berlin');
+  assert.equal(await page.locator('.plane[data-color="yellow"]').getAttribute('href'), '#jaguar');
   assert.equal(
     await page.locator('footer .credit').innerText(),
     'Jaguar photograph by Bart van Dorp, CC BY 2.0.',

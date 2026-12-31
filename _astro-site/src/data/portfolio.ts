@@ -26,6 +26,18 @@ export const projects = [
     color: 'red',
   },
   {
+    id: 'berlin',
+    title: 'Berlin Computer Vision Group',
+    shortTitle: 'Berlin CV',
+    detail:
+      'I organize free workshops for people who want to work through computer vision problems in Python. Bring a laptop and join us, whatever your level of experience.',
+    source: 'Meetup',
+    type: 'Community',
+    url: 'https://www.meetup.com/berlin-computer-vision-group/',
+    action: 'Find a workshop',
+    color: 'blue',
+  },
+  {
     id: 'jaguar',
     title: 'Jaguar Re-Identification',
     shortTitle: 'Jaguar Re-ID',
@@ -37,18 +49,6 @@ export const projects = [
     action: 'Visit project website',
     other: 'Read the paper',
     related: 'https://arxiv.org/abs/2604.09690',
-    color: 'blue',
-  },
-  {
-    id: 'berlin',
-    title: 'Berlin Computer Vision Group',
-    shortTitle: 'Berlin CV',
-    detail:
-      'I organize free workshops for people who want to work through computer vision problems in Python. Bring a laptop and join us, whatever your level of experience.',
-    source: 'Meetup',
-    type: 'Community',
-    url: 'https://www.meetup.com/berlin-computer-vision-group/',
-    action: 'Find a workshop',
     color: 'yellow',
   },
   {
@@ -56,7 +56,7 @@ export const projects = [
     title: 'Hyper3-CLIP',
     shortTitle: 'Hyper3-CLIP',
     detail:
-      'A wheel is part of a bicycle, and a bicycle can be part of a street scene. We trained a vision-language model to capture these relationships between parts and wholes.',
+      'Hyper3-CLIP is a vision-language model trained in hyperbolic space. It encodes semantic hierarchies and part-whole relationships, achieving SOTA on zero-shot classification.',
     source: 'GitHub',
     type: 'Research',
     url: 'https://github.com/Hyper3Labs/hyper3-clip',
