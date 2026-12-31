@@ -8,7 +8,7 @@ Use Node.js 24.24.0 as pinned in `.nvmrc` or another version supported by the in
 
 The [local homepage](http://127.0.0.1:4372/) shows the Google Scholar portrait in its original colour. Updated desktop and mobile captures are in `previews/homepage`.
 
-The coloured areas open the matching project. The Shuffle control changes their proportions. Project descriptions and resource links use native HTML disclosures.
+Hover over a coloured area or focus it with the keyboard to reveal its project name. A click or tap opens the matching project. Shuffle changes the proportions and rotates all four projects through the three areas. The row with the black marker moves into the composition on the next shuffle. Project descriptions and resource links use native HTML disclosures.
 
 ## Editing
 

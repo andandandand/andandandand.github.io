@@ -8,7 +8,84 @@ async function checkLayout(page) {
   assert.ok(excess <= 0, 'Horizontal overflow of ' + excess + 'px at ' + page.url());
 }
 
-async function checkHomepage(page, width, required) {
+async function checkComposition(page, projects) {
+  const seen = new Set();
+  let previous;
+  for (let turn = 0; turn <= projects.length; turn++) {
+    if (turn) await page.locator('#shuffle').press('Space');
+    const blocks = await page.locator('a.plane').evaluateAll((links) =>
+      links.map((link) => {
+        const row = document.getElementById(link.hash.slice(1));
+        const label = link.querySelector('span');
+        const rect = label.getBoundingClientRect();
+        const tile = link.getBoundingClientRect();
+        return {
+          id: row.id,
+          name: link.getAttribute('aria-label'),
+          label: label.textContent.trim(),
+          fits:
+            link.scrollWidth <= link.clientWidth &&
+            link.scrollHeight <= link.clientHeight &&
+            label.scrollWidth <= label.clientWidth &&
+            rect.left >= tile.left &&
+            rect.right <= tile.right &&
+            rect.top >= tile.top &&
+            rect.bottom <= tile.bottom,
+          color: getComputedStyle(link).backgroundColor,
+          marker: getComputedStyle(row.querySelector('.marker')).backgroundColor,
+          geometry: [link.offsetWidth, link.offsetHeight],
+        };
+      }),
+    );
+    assert.equal(new Set(blocks.map((block) => block.id)).size, 3);
+    assert.equal(new Set(blocks.map((block) => block.color)).size, 3);
+    for (const block of blocks) {
+      const project = projects.find((item) => item.id === block.id);
+      if (block.id === 'course') {
+        assert.equal(block.label, 'Practical Computer Vision MOOC');
+        assert.equal(block.name, block.label);
+      }
+      assert.equal(block.label, project.shortTitle);
+      assert.ok(block.name.startsWith(block.label));
+      assert.ok(block.name.includes(project.title));
+      assert.ok(block.fits, 'Clipped block label: ' + block.label);
+      assert.equal(block.color, block.marker);
+      seen.add(block.id + block.color);
+      if (previous) assert.notEqual(block.id, previous.find((item) => item.color === block.color).id);
+    }
+    if (previous) {
+      assert.ok(blocks.some((block) => !previous.some((item) => item.id === block.id)));
+      assert.notDeepEqual(
+        blocks.map((block) => block.geometry),
+        previous.map((block) => block.geometry),
+      );
+      assert.equal(await page.locator('#shuffle:focus').count(), 1);
+      const notice = await page.locator('#status').textContent();
+      assert.ok(
+        blocks.every((block) => notice.includes(projects.find((item) => item.id === block.id).title)),
+      );
+    }
+    previous = blocks;
+  }
+  assert.equal(seen.size, projects.length * 3);
+  await page.locator('#shuffle').press('Space');
+
+  const visibleLabels = page.locator('.plane span:visible');
+  assert.equal(await visibleLabels.count(), 0, 'Project labels should start hidden');
+  for (const plane of await page.locator('a.plane').all()) {
+    await plane.hover();
+    assert.equal(await visibleLabels.count(), 1);
+    assert.ok(await plane.locator('span').isVisible());
+    await page.mouse.move(0, 0);
+    assert.equal(await visibleLabels.count(), 0, 'Project label remained after hover');
+  }
+  await page.locator('#shuffle').press('Shift+Tab');
+  assert.ok(await page.locator('.plane:focus-visible span').isVisible());
+  await page.keyboard.press('Tab');
+  assert.equal(await visibleLabels.count(), 0);
+}
+
+async function checkHomepage(page, width, required, projects) {
   const route = '/';
   console.log(route, width);
   await page.setViewportSize({ width, height: 900 });
@@ -39,14 +116,30 @@ async function checkHomepage(page, width, required) {
   });
   assert.deepEqual(info.broken, [], 'Broken images');
   assert.deepEqual(info.missing, [], 'Broken fragment links');
+  assert.equal((await page.locator('.brand').innerText()).trim(), '');
+  assert.equal(await page.locator('.brand img').count(), 1);
+  assert.deepEqual(await page.locator('#about p').allInnerTexts(), [
+    'I am an AI Researcher (PhD Candidate at Hasso Plattner Institute). I work in representation learning and its applications.',
+    'At NVIDIA, I am Senior Developer Relations Manager focusing on Data Science and Agentic AI in EMEA.',
+  ]);
   assert.equal(await page.locator('#writing .archive-link').getAttribute('href'), '/archive/');
-  assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), 'https://digital-spaceti.me/');
+  assert.equal(
+    await page.locator('link[rel="canonical"]').getAttribute('href'),
+    'https://digital-spaceti.me/',
+  );
   assert.equal(await page.locator('link[type="application/rss+xml"]').getAttribute('href'), '/feed.xml');
   assert.equal(await page.locator('meta[name="robots"][content*="noindex"]').count(), 0);
-  assert.deepEqual(info.expanded, ['jaguar'], 'Only the jaguar project should start open');
-  const jaguarLink = page.locator('#jaguar .actions a').first();
-  assert.equal(await jaguarLink.getAttribute('href'), 'https://jaguaridentification.github.io/');
-  assert.equal((await jaguarLink.innerText()).trim(), 'Visit project website');
+  assert.deepEqual(info.expanded, ['course'], 'The first project should start open');
+  const first = page.locator('#projects details').first();
+  assert.equal(await first.getAttribute('id'), 'course');
+  assert.equal(await first.getAttribute('data-color'), 'red');
+  assert.equal(await first.locator('h3').innerText(), 'Practical Computer Vision MOOC');
+  assert.equal((await first.locator('.category').textContent()).trim(), 'openHPI / Online Course');
+  assert.equal(await page.locator('.plane[data-color="red"]').getAttribute('href'), '#course');
+  assert.equal(
+    await page.locator('footer .credit').innerText(),
+    'Jaguar photograph by Bart van Dorp, CC BY 2.0.',
+  );
   assert.equal(info.smooth, false, 'Smooth scrolling with reduced motion');
   for (const href of required) assert.ok(info.hrefs.includes(href), 'Missing link ' + href);
   const portrait = page.locator('.portrait');
@@ -61,13 +154,19 @@ async function checkHomepage(page, width, required) {
   assert.equal(await filter(), 'none', 'Portrait must remain in colour after hover');
   await checkLayout(page);
 
-  const planes = page.locator('.plane');
-  const geometry = () => planes.evaluateAll((els) => els.map((el) => [el.offsetWidth, el.offsetHeight]));
-  const before = await geometry();
-  await page.locator('#shuffle').press('Space');
-  assert.notDeepEqual(await geometry(), before, 'Shuffle did not resize the colour planes');
+  await checkComposition(page, projects);
+  const bootcamp = page.locator(
+    '#course .actions a[href="https://github.com/andandandand/practical-computer-vision"]',
+  );
+  assert.equal(await bootcamp.count(), 1);
+  assert.ok(await bootcamp.isVisible());
+  assert.ok(await first.locator('.actions').evaluate((el) => el.scrollWidth <= el.clientWidth));
+  assert.equal((await bootcamp.textContent()).trim(), 'Computer Vision Bootcamp repository');
   await checkLayout(page);
-  for (const id of ['course', 'berlin', 'jaguar']) {
+  const linked = await page
+    .locator('a.plane')
+    .evaluateAll((links) => links.map((link) => link.hash.slice(1)));
+  for (const id of linked) {
     const plane = page.locator('a.plane[href="#' + id + '"]');
     await plane.focus();
     assert.ok(await plane.evaluate((el) => el.matches(':focus')), 'Unfocusable plane ' + id);
@@ -107,20 +206,25 @@ async function main() {
     await page.route('**/*', (route) =>
       new URL(route.request().url()).origin === base.origin ? route.continue() : route.abort(),
     );
-    for (const width of [320, 390, 768, 1024, 1440]) {
-      await checkHomepage(page, width, required);
+    for (const width of [320, 390, 711, 768, 1024, 1062, 1440]) {
+      await checkHomepage(page, width, required, projects);
       assert.deepEqual(errors, [], 'Browser errors');
     }
     await page.emulateMedia({ reducedMotion: 'no-preference' });
-    await page.goto(new URL('/?portrait=off#course', base).href);
-    await page.locator('details#course[open]').waitFor();
+    await page.goto(new URL('/?portrait=off#jaguar', base).href);
+    await page.locator('details#jaguar[open]').waitFor();
+    const jaguarLink = page.locator('#jaguar .actions a').first();
+    assert.equal(await jaguarLink.getAttribute('href'), 'https://jaguaridentification.github.io/');
+    assert.equal((await jaguarLink.innerText()).trim(), 'Visit project website');
     assert.ok(await page.locator('.portrait').isVisible());
     assert.equal(
       await page.locator('.portrait').evaluate((img) => getComputedStyle(img).filter),
       'none',
     );
     assert.deepEqual(errors, [], 'Browser errors');
-    console.log('Full-colour portrait, keyboard navigation, reduced motion and project links passed.');
+    console.log(
+      'Header, About, portrait, shuffled project links, keyboard controls and reduced motion passed.',
+    );
   } finally {
     await browser.close();
   }

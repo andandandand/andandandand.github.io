@@ -142,11 +142,8 @@ nav,
   align-items: center;
 }
 .brand {
-  font-size: 21px;
-  letter-spacing: -0.036em;
-  font-weight: 740;
-  gap: 12px;
-  line-height: 1;
+  min-width: 44px;
+  min-height: 44px;
 }
 .brand img {
   height: 30px;
@@ -170,16 +167,16 @@ nav a,
   font-size: 16px;
   flex-wrap: wrap;
 }
-.red {
+[data-color='red'] {
   --pigment: var(--red);
 }
-.blue {
+[data-color='blue'] {
   --pigment: var(--blue);
 }
-.yellow {
+[data-color='yellow'] {
   --pigment: var(--yellow);
 }
-.ink {
+[data-color='ink'] {
   --pigment: var(--ink);
 }
 .marker {
@@ -226,13 +223,6 @@ time {
 @media (max-width: 680px) {
   body {
     font-size: 16px;
-  }
-  .brand {
-    font-size: 17px;
-    gap: 8px;
-  }
-  .brand img {
-    height: 24px;
   }
   .social {
     gap: 19px;
@@ -316,7 +306,7 @@ h1 {
   position: relative;
   border-left: var(--rule) solid var(--ink);
   display: grid;
-  grid-template-rows: var(--y) 1fr;
+  grid-template-rows: minmax(0, var(--y)) auto;
   min-height: 100%;
   isolation: isolate;
 }
@@ -332,13 +322,13 @@ h1 {
     grid-template-rows 0.65s var(--ease);
 }
 .upper {
-  grid-template-columns: var(--x) 1fr;
+  grid-template-columns: max(94px, var(--x)) 1fr;
 }
 .column {
-  grid-template-rows: var(--z) 1fr;
+  grid-template-rows: minmax(min-content, var(--z)) 1fr;
 }
 .lower {
-  grid-template-columns: var(--u) 1fr var(--v);
+  grid-template-columns: max(94px, var(--u)) 1fr var(--v);
 }
 .column div,
 .lower div,
@@ -346,32 +336,42 @@ h1 {
   background: white;
 }
 .plane {
-  display: block;
-  position: relative;
+  display: flex;
+  container-type: inline-size;
+  align-items: flex-end;
+  gap: 5px;
+  padding: clamp(8px, 1vw, 15px);
+  color: #000;
   background: var(--pigment);
-  overflow: hidden;
+  font-weight: 600;
+  line-height: 1.15;
+}
+.plane[data-color='blue'] {
+  color: white;
+}
+.plane > * {
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.18s var(--ease);
+}
+.plane:focus-visible > * {
+  visibility: visible;
+  opacity: 1;
+}
+@media (hover: hover) {
+  .plane:hover > * {
+    visibility: visible;
+    opacity: 1;
+  }
 }
 .plane span {
-  position: absolute;
-  inset: auto auto 0 0;
-  padding: 11px 15px;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 15px;
-  font-weight: 580;
-  line-height: 1.1;
-  background: var(--ink);
-  color: white;
-  opacity: 0;
-  transform: translateY(100%);
-  transition:
-    transform 0.28s var(--ease),
-    opacity 0.22s;
+  font-size: clamp(12px, 10cqi, 16px);
+  text-wrap: balance;
 }
-.plane:is(:hover, :focus-visible) span {
-  opacity: 1;
-  transform: none;
+@container (max-width: 115px) {
+  .plane .down {
+    display: none;
+  }
 }
 .plane:focus-visible,
 #shuffle:focus-visible {
@@ -381,6 +381,7 @@ h1 {
 }
 #shuffle {
   display: flex;
+  container-type: inline-size;
   justify-content: center;
   align-items: center;
   gap: 10px;
@@ -395,12 +396,19 @@ h1 {
   width: 21px;
   stroke-width: 1.8;
 }
-#shuffle:is(:hover, :focus-visible) {
-  background: var(--ink);
-  color: white;
+@container (max-width: 100px) {
+  #shuffle span {
+    display: none;
+  }
 }
-#shuffle:hover svg {
-  transform: rotate(-12deg);
+@media (hover: hover) {
+  #shuffle:hover {
+    background: var(--ink);
+    color: white;
+  }
+  #shuffle:hover svg {
+    transform: rotate(-12deg);
+  }
 }
 section {
   padding: clamp(34px, 3.8vw, 66px) 0 clamp(44px, 5vw, 86px);
@@ -485,9 +493,6 @@ footer {
   .entry .source {
     display: none;
   }
-  #shuffle span {
-    display: none;
-  }
   .painting {
     --v: 22%;
   }
@@ -523,17 +528,12 @@ footer {
   .painting {
     border-left: 0;
     border-top: var(--rule) solid var(--ink);
-    height: clamp(208px, 55vw, 340px);
+    height: clamp(216px, 55vw, 340px);
     --y: 70%;
     --x: 30%;
     --v: 30%;
     --z: 54%;
     --u: 30%;
-  }
-  .plane span {
-    padding: 8px;
-    font-size: 13px;
-    gap: 5px;
   }
   .reading,
   #about {
@@ -551,10 +551,6 @@ footer {
   }
 }
 @media (max-width: 510px) {
-  .brand {
-    gap: 0;
-    font-size: 0;
-  }
   .brand img {
     height: 29px;
   }

@@ -5,13 +5,15 @@ import External from './External.astro';
 ---
 
 <section id="projects" aria-labelledby="selected">
-  <h2 id="selected">Selected projects</h2>
-  {projects.map((project) => (
+  <h2 id="selected">Projects</h2>
+  {projects.map((project, index) => (
     <details
-      class:list={['project', project.color]}
+      class="project"
+      data-color={project.color}
+      data-label={project.shortTitle}
       name="work"
       id={project.id}
-      open={project.id === 'jaguar'}
+      open={index === 0}
     >
       <summary>
         <span class="marker" aria-hidden="true"></span>

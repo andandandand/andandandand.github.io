@@ -1,0 +1,21 @@
+---
+import { projectLinkLabel, projects } from '../data/portfolio';
+import Icon from './Icon.astro';
+
+interface Props {
+  color: 'red' | 'yellow' | 'blue';
+}
+
+const { color } = Astro.props;
+const project = projects.find((item) => item.color === color)!;
+---
+
+<a
+  class="plane"
+  data-color={color}
+  href={'#' + project.id}
+  aria-label={projectLinkLabel(project.shortTitle, project.title)}
+>
+  <span>{project.shortTitle}</span>
+  <Icon name="down" />
+</a>

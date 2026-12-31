@@ -1,35 +1,20 @@
 ---
-import { projects } from '../data/portfolio';
 import Icon from './Icon.astro';
-const [berlin, jaguar, course] = ['berlin', 'jaguar', 'course'].map((id) =>
-  projects.find((project) => project.id === id)!,
-);
+import ProjectPlane from './ProjectPlane.astro';
 ---
 
 <div class="painting" aria-label="Interactive project composition" role="group">
   <div class="upper">
     <div class="column">
-      <a class:list={['plane', berlin.color]} href={'#' + berlin.id} aria-label={'Show ' + berlin.title}>
-        <span>
-          Berlin group <Icon name="down" />
-        </span>
-      </a>
+      <ProjectPlane color="yellow" />
       <div></div>
     </div>
-    <a class:list={['plane', jaguar.color]} href={'#' + jaguar.id} aria-label={'Show ' + jaguar.title}>
-      <span>
-        Jaguar Re-ID <Icon name="down" />
-      </span>
-    </a>
+    <ProjectPlane color="red" />
   </div>
   <div class="lower">
-    <a class:list={['plane', course.color]} href={'#' + course.id} aria-label={'Show ' + course.title}>
-      <span>
-        Course <Icon name="down" />
-      </span>
-    </a>
+    <ProjectPlane color="blue" />
     <div></div>
-    <button id="shuffle" type="button" aria-label="Shuffle the composition">
+    <button id="shuffle" type="button" aria-label="Shuffle projects and composition">
       <Icon name="shuffle" />
       <span>Shuffle</span>
     </button>
@@ -37,11 +22,39 @@ const [berlin, jaguar, course] = ['berlin', 'jaguar', 'course'].map((id) =>
   <span class="hidden-text" role="status" id="status"></span>
 </div>
 <script>
+  import { projectLinkLabel } from '../data/portfolio';
+
   const panel = document.querySelector<HTMLElement>('.painting')!;
+  const rows = Array.from(document.querySelectorAll<HTMLDetailsElement>('#projects .project'));
+  const slots = rows.map((row) => {
+    const color = row.dataset.color!;
+    return { color, link: panel.querySelector<HTMLAnchorElement>(`.plane[data-color="${color}"]`) };
+  });
+
+  // Rotate through all projects, including the one with the black marker.
+  // Keep the list in reading order and preserve the original links and their listeners.
+  function rotateProjects() {
+    rows.push(rows.shift()!);
+    const labels: string[] = [];
+    slots.forEach(({ color, link }, index) => {
+      const row = rows[index];
+      row.dataset.color = color;
+      if (!link) return;
+      const title = row.querySelector('h3')!.textContent!;
+      const shortTitle = row.dataset.label!;
+      link.setAttribute('href', '#' + row.id);
+      link.querySelector('span')!.textContent = shortTitle;
+      link.setAttribute('aria-label', projectLinkLabel(shortTitle, title));
+      labels.push(color + ' — ' + title);
+    });
+    panel.querySelector('#status')!.textContent = 'Projects shuffled. ' + labels.join('. ');
+  }
+
   const randomInt = (min: number, max: number) => Math.floor(Math.random() * (max - min + 1)) + min;
-  let variant = 1;
+  let wide = false;
   panel.querySelector('#shuffle')!.addEventListener('click', () => {
-    const wide = variant % 2 === 1;
+    rotateProjects();
+    wide = !wide;
     const x = wide ? randomInt(44, 58) : randomInt(23, 33);
     const sizes = {
       x,
@@ -53,6 +66,5 @@ const [berlin, jaguar, course] = ['berlin', 'jaguar', 'course'].map((id) =>
     for (const [key, val] of Object.entries(sizes)) {
       panel.style.setProperty('--' + key, val + '%');
     }
-    panel.querySelector('#status')!.textContent = 'Composition ' + ++variant;
   });
 </script>
