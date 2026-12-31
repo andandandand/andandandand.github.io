@@ -17,6 +17,9 @@ highlighter: pygments
 excerpt_separator: <!--more-->
 exclude:
   - _astro-site
+  - ".private"
+  - "*ScoreReport*.pdf"
+  - mail
   - less
   - node_modules
   - vendor/bundle
