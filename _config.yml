@@ -12,4 +12,14 @@ linkedin: https://www.linkedin.com/in/antonioruedatoicen
 markdown: kramdown
 highlighter: pygments
 excerpt_separator: <!--more-->
-exclude: ["_astro-site","less","node_modules","Gruntfile.js","package.json","README.md"]
+exclude:
+  - _astro-site
+  - less
+  - node_modules
+  - vendor/bundle
+  - Gruntfile.js
+  - package.json
+  - package-lock.json
+  - Gemfile
+  - Gemfile.lock
+  - README.md

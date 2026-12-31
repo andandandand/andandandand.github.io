@@ -1,3 +1,5 @@
+const LessPluginCleanCSS = require('less-plugin-clean-css');
+
 module.exports = function(grunt) {
 
     // Project configuration.
@@ -21,7 +23,7 @@ module.exports = function(grunt) {
             minified: {
                 options: {
                     paths: ["css"],
-                    cleancss: true
+                    plugins: [new LessPluginCleanCSS()]
                 },
                 files: {
                     "css/<%= pkg.name %>.min.css": "less/<%= pkg.name %>.less"
