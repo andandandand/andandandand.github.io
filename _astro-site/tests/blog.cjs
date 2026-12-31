@@ -48,7 +48,9 @@ async function checkBlog(browser) {
   await page.setViewportSize({ width: 320, height: 720 });
   assert.ok(await home.isHidden());
   const post = page.locator('.post-preview a[href*="boxCounting"]');
+  const postURL = new URL(await post.getAttribute('href'), origin);
   await post.click();
+  await page.waitForURL(postURL.href);
   await page.locator('article').waitFor();
   const image = page.locator('article img').first();
   assert.ok(
@@ -59,7 +61,7 @@ async function checkBlog(browser) {
   );
   for (const direction of ['previous', 'next']) {
     const link = page.locator('.pager .' + direction + ' a');
-    assert.ok(await link.isVisible());
+    await link.waitFor({ state: 'visible' });
     assert.ok(await link.getAttribute('title'));
   }
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
