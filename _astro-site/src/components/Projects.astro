@@ -38,8 +38,8 @@ import External from './External.astro';
           <p>{project.detail}</p>
           <div class="actions">
             <External href={project.url}>{project.action}</External>
-            {project.related && <External href={project.related}>{project.other}</External>}
             {project.playlist && <External href={project.playlist}>YouTube Playlist</External>}
+            {project.related && <External href={project.related}>{project.other}</External>}
           </div>
         </div>
       </div>
