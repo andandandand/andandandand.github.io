@@ -117,7 +117,7 @@ async function checkHomepage(page, width, required, projects) {
   assert.deepEqual(info.broken, [], 'Broken images');
   assert.deepEqual(info.missing, [], 'Broken fragment links');
   assert.equal(await page.locator('header img, header a[href="#top"]').count(), 0);
-  assert.deepEqual(await page.locator('header nav a').allInnerTexts(), ['About', 'Projects', 'Writing']);
+  assert.deepEqual(await page.locator('header nav a').allInnerTexts(), ['Projects', 'Writing']);
   assert.deepEqual(
     await page.locator('main > section').evaluateAll((sections) => sections.map((section) => section.id)),
     ['projects', 'writing', 'papers', 'hackathons'],
