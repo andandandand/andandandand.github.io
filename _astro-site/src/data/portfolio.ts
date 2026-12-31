@@ -6,6 +6,23 @@ export const identity = {
   scholar: 'https://scholar.google.com/citations?user=dHPJfnoAAAAJ',
 };
 
+export const hackathons = [
+  {
+    date: new Date('2026-10-18'),
+    title: 'Nebius Build Week Hackathon',
+    partners: 'Nebius & NVIDIA',
+    source: 'Photos',
+    link: 'https://www.picdrop.com/maxiwert/cUSocc2zUA',
+  },
+  {
+    date: new Date('2025-08-01'),
+    title: 'Food Waste Estimation Hackathon',
+    partners: 'Voxel51 & HPI',
+    source: 'Event page',
+    link: 'https://voxel51.com/events/food-waste-estimation-hackathon-computer-vision-for-sustainability-1-august-2025',
+  },
+];
+
 export function projectLinkLabel(shortTitle: string, title: string) {
   return shortTitle.includes(title) ? shortTitle : shortTitle + ' — ' + title;
 }

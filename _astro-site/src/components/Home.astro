@@ -31,20 +31,20 @@ import '../styles/site.css';
     <div class="page">
       <header class="mast">
         <nav aria-label="Main">
+          <a href="#about">About</a>
           <a href="#projects">Projects</a>
           <a href="#writing">Writing</a>
-          <a href="#about">About</a>
         </nav>
       </header>
       <main id="main">
         <div class="opening">
-          <div class="intro">
-            <h1>
+          <section class="intro" id="about" aria-labelledby="name">
+            <h1 id="name">
               Antonio
               <br />
               Rueda-Toicen
             </h1>
-            <div class="bio">
+            <div class="profile">
               <img
                 class="portrait"
                 src="/assets/antonio.jpg"
@@ -52,32 +52,24 @@ import '../styles/site.css';
                 height="256"
                 alt={identity.name}
               />
-              <p>
-                I research and teach computer vision in Berlin. I work in developer relations at NVIDIA
-                and study vision-language models at HPI.
-              </p>
+              <ProfileLinks />
             </div>
-            <ProfileLinks />
-          </div>
+            <div class="bio">
+              <p>
+                I am an AI Researcher (PhD Candidate at Hasso Plattner Institute). I work in
+                representation learning and its applications.
+              </p>
+              <p>
+                At NVIDIA, I am Senior Developer Relations Manager focusing on Data Science and
+                Agentic AI in EMEA.
+              </p>
+              <p class="disclaimer">All opinions here are my own.</p>
+            </div>
+          </section>
           <Composition />
         </div>
         <Projects />
         <Reading />
-        <section id="about">
-          <h2>About</h2>
-          <div>
-            <p>
-              I am an AI Researcher (PhD Candidate at Hasso Plattner Institute). I work in
-              representation learning and its applications.
-            </p>
-            <p>
-              At NVIDIA, I am Senior Developer Relations Manager focusing on Data Science and
-              Agentic AI in EMEA.
-            </p>
-            <p>All opinions here are my own.</p>
-            <ProfileLinks />
-          </div>
-        </section>
       </main>
       <footer>
         <div>

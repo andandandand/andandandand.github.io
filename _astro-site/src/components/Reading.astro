@@ -1,9 +1,10 @@
 ---
 import { getCollection } from 'astro:content';
+import { hackathons } from '../data/portfolio';
 import Icon from './Icon.astro';
-const entries = (await getCollection('writing')).sort(
-  (a, b) => b.data.published.getTime() - a.data.published.getTime(),
-);
+const writing = (await getCollection('writing'))
+  .map(({ data }) => ({ ...data, date: data.published }))
+  .sort((a, b) => b.date.getTime() - a.date.getTime());
 const dateFormat = new Intl.DateTimeFormat('en-GB', {
   day: '2-digit',
   month: 'short',
@@ -11,28 +12,28 @@ const dateFormat = new Intl.DateTimeFormat('en-GB', {
   timeZone: 'UTC',
 });
 const sections = [
-  { id: 'writing', title: 'Technical blog', kind: 'blog' },
-  { id: 'papers', title: 'Papers', kind: 'paper' },
+  { id: 'writing', title: 'Technical blog', entries: writing.filter((item) => item.kind === 'blog') },
+  { id: 'papers', title: 'Papers', entries: writing.filter((item) => item.kind === 'paper') },
+  { id: 'hackathons', title: 'Hackathons', entries: hackathons },
 ];
 ---
 
-{sections.map(({ id, title, kind }) => (
+{sections.map(({ id, title, entries }) => (
   <section class="reading" id={id} aria-labelledby={id + '-heading'}>
     <h2 id={id + '-heading'}>{title}</h2>
     <div>
-      {entries
-        .filter(({ data }) => data.kind === kind)
-        .map(({ data }) => (
-          <a class="entry" href={data.link}>
-            <time datetime={data.published.toISOString().slice(0, 10)}>
-              {dateFormat.format(data.published)}
-            </time>
-            <span class="entry-title">{data.title}</span>
-            <span class="source">{data.source}</span>
-            <Icon />
-          </a>
-        ))}
-      {kind === 'blog' && <a class="archive-link" href="/archive/">Browse the blog archive</a>}
+      {entries.map((entry) => (
+        <a class="entry" href={entry.link}>
+          <time datetime={entry.date.toISOString().slice(0, 10)}>{dateFormat.format(entry.date)}</time>
+          <span class="entry-text">
+            <span class="entry-title">{entry.title}</span>
+            {'partners' in entry && <span class="event-role">Organizer · {entry.partners}</span>}
+          </span>
+          <span class="source">{entry.source}</span>
+          <Icon />
+        </a>
+      ))}
+      {id === 'writing' && <a class="archive-link" href="/archive/">Browse the blog archive</a>}
     </div>
   </section>
 ))}

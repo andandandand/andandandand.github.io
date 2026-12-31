@@ -117,13 +117,41 @@ async function checkHomepage(page, width, required, projects) {
   assert.deepEqual(info.broken, [], 'Broken images');
   assert.deepEqual(info.missing, [], 'Broken fragment links');
   assert.equal(await page.locator('header img, header a[href="#top"]').count(), 0);
-  assert.deepEqual(await page.locator('header nav a').allInnerTexts(), ['Projects', 'Writing', 'About']);
-  assert.deepEqual(await page.locator('#about p').allInnerTexts(), [
+  assert.deepEqual(await page.locator('header nav a').allInnerTexts(), ['About', 'Projects', 'Writing']);
+  assert.deepEqual(
+    await page.locator('main > section').evaluateAll((sections) => sections.map((section) => section.id)),
+    ['projects', 'writing', 'papers', 'hackathons'],
+  );
+  assert.equal(await page.locator('.opening + #projects').count(), 1);
+  assert.equal(await page.getByRole('heading', { name: 'About', exact: true }).count(), 0);
+  const intro = page.locator('.opening > .intro#about');
+  assert.equal(await intro.locator('h1').count(), 1);
+  assert.equal(await intro.locator('.portrait').count(), 1);
+  assert.equal(await page.locator('.social').count(), 1);
+  assert.deepEqual(await intro.locator('.social a').allInnerTexts(), ['GitHub', 'Scholar', 'LinkedIn']);
+  assert.deepEqual(await intro.locator('p').allInnerTexts(), [
     'I am an AI Researcher (PhD Candidate at Hasso Plattner Institute). I work in representation learning and its applications.',
     'At NVIDIA, I am Senior Developer Relations Manager focusing on Data Science and Agentic AI in EMEA.',
     'All opinions here are my own.',
   ]);
   assert.equal(await page.locator('#writing .archive-link').getAttribute('href'), '/archive/');
+  const events = page.getByRole('region', { name: 'Hackathons' }).getByRole('link');
+  assert.deepEqual(
+    await events.evaluateAll((links) => links.map((link) => [
+      link.querySelector('time').dateTime,
+      link.querySelector('.entry-title').innerText,
+      link.querySelector('.event-role').innerText,
+      link.href,
+    ])),
+    [
+      ['2026-10-18', 'Nebius Build Week Hackathon', 'Organizer · Nebius & NVIDIA',
+        'https://www.picdrop.com/maxiwert/cUSocc2zUA'],
+      ['2025-08-01', 'Food Waste Estimation Hackathon', 'Organizer · Voxel51 & HPI',
+        'https://voxel51.com/events/food-waste-estimation-hackathon-computer-vision-for-sustainability-1-august-2025'],
+    ],
+  );
+  assert.equal(await events.locator('.event-role:visible').count(), 2);
+  assert.deepEqual(await events.locator('.source:visible').allInnerTexts(), ['Photos', 'Event page']);
   assert.equal(
     await page.locator('link[rel="canonical"]').getAttribute('href'),
     'https://digital-spaceti.me/',
