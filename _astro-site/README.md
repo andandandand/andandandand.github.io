@@ -20,6 +20,8 @@ Hover over a coloured area or focus it with the keyboard to reveal its project n
 
 Run `npm run check` to validate the Astro components. With the built preview running and Chrome installed, `npm test` exercises the portrait before and after hover, keyboard navigation and reduced motion. Run `npm run capture` to refresh the screenshots.
 
+For the blog, run `bundle exec jekyll serve` from the Pages repository root. From the Astro directory, run `node tests/blog.cjs` to check the menu, post navigation, and removal of the legacy libraries. Pass the server URL as an argument if it uses a different port.
+
 ## Publishing
 
 The [Pages repository](https://github.com/andandandand/andandandand.github.io) stores this source in `_astro-site/`. From that directory in a checkout, run `npm ci`, `npm run check` and `npm run build`. Review the preview and run the browser checks. Copy the build to the repository root with `cp -R dist/. ../`. Review both source and output changes before committing to `master`. A push to that branch publishes the site.

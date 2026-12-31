@@ -10,6 +10,9 @@ linkedin: https://www.linkedin.com/in/antonioruedatoicen
 
 # Build settings
 markdown: kramdown
+defaults:
+  - scope: {path: "", type: posts}
+    values: {layout: post}
 highlighter: pygments
 excerpt_separator: <!--more-->
 exclude:
